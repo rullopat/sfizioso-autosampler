@@ -1,0 +1,24 @@
+Sfizioso Autosampler: third-party notices
+===================================
+
+Sfizioso Autosampler's own source code is released under the MIT License (LICENSE).
+Its dependencies keep their own licenses:
+
+- JUCE (external/JUCE): (c) Raw Material Software Limited and the JUCE
+  contributors. Dual-licensed under the AGPLv3 and the commercial JUCE licence.
+  This project uses JUCE under the AGPLv3, so a built application that contains
+  JUCE is distributed under the AGPLv3 as a whole. See external/JUCE/LICENSE.md.
+
+- sfizioso (external/sfizioso): SFZ engine, an independent fork of sfizz
+  (https://github.com/sfztools/sfizz), BSD 2-Clause. Not endorsed by the sfizz
+  authors. See external/sfizioso/LICENSE and external/sfizioso/NOTICE. Its
+  bundled libraries carry their own license files.
+
+- sfizioso-player shared libraries and UI kit (external/sfizioso-player:
+  sfzbundle, player_core, core_prefs, ui-shared): BSD 2-Clause. See
+  external/sfizioso-player/LICENSE-BSD-2-Clause.txt. The AGPLv3 Sfizioso Player
+  application in the same repository is not built or linked by this project.
+
+- React and React DOM: MIT License, bundled into the user interface.
+
+- Catch2: Boost Software License 1.0, used by the tests only.

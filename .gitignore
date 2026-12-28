@@ -1,0 +1,34 @@
+# Build outputs
+/build/
+/cmake-build-*/
+/Builds/
+/Testing/
+
+# IDE
+/.vscode/
+/.idea/
+*.xcworkspace/
+/DerivedData/
+*.user
+
+# JUCE-generated
+/JuceLibraryCode/
+
+# macOS
+.DS_Store
+
+# Python tooling
+__pycache__/
+*.py[cod]
+
+# Xcode user state
+*.xcodeproj/xcuserdata/
+*.xcuserstate
+
+# clangd index cache
+/.cache/
+
+# WebView UI build artefacts (per-target React app under src/<target>/ui/)
+src/*/ui/node_modules/
+src/*/ui/dist/
+src/*/ui/tsconfig.tsbuildinfo

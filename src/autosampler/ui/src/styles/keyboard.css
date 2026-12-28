@@ -1,0 +1,8 @@
+.range-keyboard {
+  display: block;
+  width: 100%;
+  background: var(--bg-0);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}

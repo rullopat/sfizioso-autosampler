@@ -1,0 +1,76 @@
+.hslider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 2px 0;
+}
+
+.hslider-label {
+  flex: 0 0 110px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--text-2);
+  text-transform: uppercase;
+}
+
+.hslider-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  background: var(--bg-0);
+  border: 1px solid var(--stroke);
+  border-radius: 2px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+/* Expand the pointer hit area so the slider is easy to grab without making
+   the visual bar any thicker. The pseudo-element extends 8px above and below
+   the visible track and inherits pointer events from the parent. */
+.hslider-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  bottom: -10px;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.hslider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    var(--accent-dim) 0%,
+    var(--accent) 100%
+  );
+  box-shadow: 0 0 6px var(--accent-glow);
+  transition: width 60ms linear, left 60ms linear;
+}
+
+.hslider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3a3f49 0%, #1e2127 100%);
+  border: 1px solid var(--stroke-bright);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hslider-value {
+  flex: 0 0 64px;
+  text-align: right;
+  font-size: 10px;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}

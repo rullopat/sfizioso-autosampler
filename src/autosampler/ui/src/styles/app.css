@@ -1,0 +1,522 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 12px;
+  background:
+    radial-gradient(ellipse at top, var(--bg-1) 0%, var(--bg-0) 70%),
+    var(--bg-0);
+  overflow: hidden;
+  gap: 10px;
+}
+
+/* ---- Header ---- */
+
+.app-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  height: 28px;
+}
+
+/* Reset-to-defaults — top-right, level with the logo/title. Two-click confirm:
+   the armed state turns it accent-red so an accidental wipe is hard. */
+.reset-btn {
+  justify-self: end;
+  padding: 4px 12px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  background: var(--bg-0);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+.reset-btn:hover {
+  color: var(--text-1);
+  border-color: var(--stroke-bright);
+}
+.reset-btn.is-armed {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-0));
+}
+
+.logo-mark {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 4px var(--accent-glow));
+}
+
+.title-block {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.title-text {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--text-0);
+  white-space: nowrap;
+}
+
+.title-tagline {
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  color: var(--text-3);
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-0);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  padding: 2px;
+  align-self: stretch;
+  margin-bottom: 4px;
+}
+
+.mode-toggle .mode-pill {
+  flex: 1;
+  text-align: center;
+}
+
+.mode-pill {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 5px 12px;
+  border-radius: 3px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mode-pill:hover {
+  color: var(--text-1);
+}
+
+.mode-pill.is-on {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: white;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* ---- Keyboard strip ---- */
+
+.keyboard-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keyboard-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---- Three columns ---- */
+
+.columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, var(--panel-raised) 0%, var(--panel) 100%);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  box-shadow: var(--shadow-deep), var(--inset-stroke);
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ---- Buttons inside columns ---- */
+
+.action-btn {
+  background: var(--bg-1);
+  color: var(--text-0);
+  border: 1px solid var(--stroke);
+  border-radius: 3px;
+  padding: 7px 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+  text-align: center;
+}
+
+.action-btn:hover {
+  background: var(--bg-2);
+  border-color: var(--stroke-bright);
+}
+
+.muted-note {
+  font-size: 9px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+  font-style: italic;
+  padding: 4px 0 0;
+}
+
+/* ---- Action strip ---- */
+
+.action-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+}
+
+.action-output-row,
+.action-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.output-btn {
+  background: var(--bg-1);
+  color: var(--text-0);
+  border: 1px solid var(--stroke);
+  border-radius: 3px;
+  padding: 6px 14px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
+
+.output-btn:hover {
+  background: var(--bg-2);
+  border-color: var(--stroke-bright);
+}
+
+.output-path {
+  flex: 1;
+  font-size: 10px;
+  color: var(--text-2);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.reveal-btn {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid var(--stroke);
+  border-radius: 3px;
+  padding: 6px 10px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
+
+.reveal-btn:hover {
+  color: var(--text-0);
+  border-color: var(--stroke-bright);
+}
+
+.action-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.meter-block {
+  flex: 1;
+  margin-top: 0;
+}
+
+.meter-block .meter {
+  margin-top: 0;
+}
+
+/* Reserved fixed-height status slot so showing/hiding an error never reflows
+   the page. Always present; the styled chip appears only when there's text. */
+.sample-error-slot {
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+}
+
+.sample-error {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: #ffae8c;
+  padding: 4px 8px;
+  background: rgba(255, 77, 46, 0.08);
+  border: 1px solid rgba(255, 77, 46, 0.3);
+  border-radius: 3px;
+}
+
+/* ---- TEST section ---- */
+
+.test-slider-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+}
+
+.test-slider-label {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--text-2);
+  text-align: right;
+}
+
+.test-slider {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.test-slider-value {
+  font-size: 10px;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.test-button-row {
+  display: flex;
+  gap: 8px;
+}
+
+.test-button-row .action-btn {
+  flex: 1;
+}
+
+.test-button-row .action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Amp-envelope editor (full-width strip beneath the columns) */
+.env-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px 12px;
+  background: linear-gradient(180deg, var(--panel-raised) 0%, var(--panel) 100%);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  box-shadow: var(--shadow-deep), var(--inset-stroke);
+  overflow: hidden;
+}
+
+.env-strip-title {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--text-2);
+}
+
+.env-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Loop & Release panel */
+.lr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lr-note {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* Each stacked knob in the editor's right column fills its width; the
+   column-oriented control (110px label + filling control) sits inside at
+   width:100%. min-width:0 lets it shrink in the narrow column. */
+.lr-knob {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Message slot beneath the editor — One-Shot note / analyze error. Fixed height
+   so showing or hiding it never reflows the strip. */
+.lr-foot {
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+}
+.lr-foot-msg {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.lr-foot-msg.is-warn {
+  color: var(--accent);
+}
+
+/* Dim + block interaction for controls One-Shot overrides (the loop knobs + the
+   LOOP & RELEASE editor). pointer-events:none covers the plain slider/select
+   which have no disabled prop; the editor also honours readOnly. */
+.gated {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.env-note {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.env-mode-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.env-mode-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-2);
+}
+
+.env-seg {
+  display: inline-flex;
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.env-seg-btn {
+  flex: 0 0 auto;
+  padding: 6px 16px;
+  font-size: 10.5px;
+  background: var(--bg-2);
+  color: var(--text-2);
+  border: none;
+  border-right: 1px solid var(--stroke);
+  cursor: pointer;
+}
+.env-seg-btn:last-child { border-right: none; }
+.env-seg-btn.is-on {
+  background: var(--accent);
+  color: var(--bg-0);
+}
+
+.env-warn {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-1);
+  background: var(--bg-2);
+  border-left: 2px solid var(--accent);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+/* Mode toggle inline on the chips row (compact strip). */
+.env-mode-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Single conditional line under the chips for the note / Full-ADSR warning. */
+.env-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Bottom row: the full-width LOOP & RELEASE strip. OUTPUT moved up into
+   the 3rd column, so this is a single full-width panel. */
+.bottom-row {
+  display: block;
+}
+
+.output-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.output-controls-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  min-width: 0;
+}
+.output-controls-row .choice-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+}
+.output-controls-row .choice-label {
+  flex: none;
+  min-width: 0;
+}
+.output-controls-row .choice-select {
+  min-width: 0;
+  width: 100%;
+}
+.output-controls-row .reveal-btn {
+  justify-self: stretch;
+  width: 100%;
+}
+.output-sample-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.output-sample-row .sample-button {
+  flex: 1;
+  width: auto;
+}
+
+/* Bottom status bar — all error messages live here; fixed height so it never
+   reflows the layout whether or not there's an error. */
+.status-bar {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 3px 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+}
+.status-bar-error {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #ffae8c;
+}
+.status-bar-status {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
